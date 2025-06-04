@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    <svg viewBox="0 0 883 315">
+    <image href="image/eggcarton.png" width="883" height="315" />
+    <g id="eggs"></g>
+    </svg>
+
+    <svg viewBox="0 0 625 462">
+    <image href="image/meatpackage.png" width="625" height="462" />
+    <g id="meats"></g>
+    </svg>
+    
+    <svg viewBox="0 0 406 1115">
+        <image href="image/breadpackage.png" width="406" height="1115" />
+        <g id="breads"></g>
+    </svg>
+
+    <svg viewBox="0 0 573 941">
+        <image href="image/milkjug.png" width="573" height="941" />
+        <g id="milk">
+            <image id="milkLevel" href="image/milk.png" x="20" y="175" width="530" height="743" />
+        </g>
+    </svg>
+
+    <!-- <svg viewBox="0 0 800 600">
+        <image href="image/meatpackage.png" width="800" height="600" />
+        <g id="snacks"></g>
+    </svg>
+
+    <svg viewBox="0 0 800 600">
+        <image href="image/meatpackage.png" width="800" height="600" />
+        <g id="fruits"></g>
+    </svg> -->
+
+    <!-- Slider -->
+    <div style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); color: white;">
+    Year: <input type="range" id="yearSlider" min="2000" max="2025" step="1" value="2000" />
+    <span id="yearValue">2000</span>
+    </div>
+</body>
+</html>
+
+<style>
+body 
+{ 
+    background: #444; 
+    display: flex; 
+    justify-content: center; 
+    padding-top: 30px; 
+}
+
+</style>
+
+<script>
+const eggSrc = 'image/egg.png'; 
+const eggsGroup = document.getElementById('eggs');
+
+const meatSrc = 'image/meat.png'; 
+const meatsGroup = document.getElementById('meats');
+
+const breadSrc = 'image/bread.png'; 
+const breadsGroup = document.getElementById('breads');
+
+const milkSrc = 'image/milk.png'
+const milkLevel = document.getElementById('milkLevel');
+
+
+const slider = document.getElementById('yearSlider');
+const yearDisplay = document.getElementById('yearValue');
+
+// 12 eggs
+
+const eggCpiData = 
+{
+    2000: 100.0,
+    2001: 103.44,
+    2002: 104.81,
+    2003: 119.27,
+    2004: 126.49,
+    2005: 109.30,
+    2006: 114.58,
+    2007: 148.14,
+    2008: 168.79,
+    2009: 143.80,
+    2010: 145.97,
+    2011: 159.51,
+    2012: 164.44,
+    2013: 169.90,
+    2014: 184.23,
+    2015: 217.18,
+    2016: 171.40,
+    2017: 154.97,
+    2018: 171.75,
+    2019: 154.39,
+    2020: 161.08,
+    2021: 168.50,
+    2022: 223.17,
+    2023: 224.87,
+    2024: 245.12,
+    2025: 345.90
+};
+
+const eggPositions = [
+    [0, 0], [139, 0], [278, 0], [417, 0], [556, 0], [695, 0],
+    [0, 142], [139, 142], [278, 142], [417, 142], [556, 142], [695, 142]
+];
+
+function cpiToEggs(cpi) {
+    return 12 * (100 / cpi);
+};
+
+function renderEggs(year) {
+    const cpi = eggCpiData[year];
+    const eggCount = Math.floor(cpiToEggs(cpi));
+    yearDisplay.textContent = year;
+    eggsGroup.innerHTML = '';
+
+    for (let i = 0; i < eggCount; i++) {
+    const [x, y] = eggPositions[i];
+    const egg = document.createElementNS("http://www.w3.org/2000/svg", "image");
+    egg.setAttributeNS(null, 'href', eggSrc);
+    egg.setAttributeNS(null, 'x', x + 29);
+    egg.setAttributeNS(null, 'y', y + 21);
+    egg.setAttributeNS(null, 'width', 131);
+    egg.setAttributeNS(null, 'height', 131);
+    eggsGroup.appendChild(egg);
+    }
+};
+
+renderEggs(parseInt(slider.value));
+
+// 28 meats
+
+const meatCpiData = 
+{
+    2000: 100.0,
+    2001: 108.37,
+    2002: 108.46,
+    2003: 118.25,
+    2004: 131.91,
+    2005: 135.36,
+    2006: 136.46,
+    2007: 142.54,
+    2008: 148.98,
+    2009: 147.42,
+    2010: 151.63,
+    2011: 167.08,
+    2012: 177.68,
+    2013: 181.23,
+    2014: 203.06,
+    2015: 217.79,
+    2016: 204.02,
+    2017: 201.51,
+    2018: 204.36,
+    2019: 207.57,
+    2020: 227.45,
+    2021: 248.68,
+    2022: 261.89,
+    2023: 271.29,
+    2024: 285.93,
+    2025: 303.76
+};
+
+const meatPositions = [
+    [0, 0], [85, 0], [170, 0], [255, 0], [340, 0], [425, 0], [510, 0],
+    [0, 100], [85, 100], [170, 100], [255, 100], [340, 100], [425, 100], [510, 100],
+    [0, 200], [85, 200], [170, 200], [255, 200], [340, 200], [425, 200], [510, 200],
+    [0, 300], [85, 300], [170, 300], [255, 300], [340, 300], [425, 300], [510, 300]
+];
+
+function cpiToMeats(cpi) {
+    return 28 * (100 / cpi);
+}
+
+function renderMeats(year) {
+    const cpi = meatCpiData[year];
+    const meatCount = Math.floor(cpiToMeats(cpi));
+    meatsGroup.innerHTML = '';
+
+    for (let i = 0; i < meatCount; i++) {
+        const [x, y] = meatPositions[i];
+        const meat = document.createElementNS("http://www.w3.org/2000/svg", "image");
+        meat.setAttributeNS(null, 'href', meatSrc);
+        meat.setAttributeNS(null, 'x', x + 15);
+        meat.setAttributeNS(null, 'y', y + 38);
+        meat.setAttributeNS(null, 'width', 85);
+        meat.setAttributeNS(null, 'height', 85);
+        meatsGroup.appendChild(meat);
+    }
+}
+
+// 15 breads
+
+const breadCpiData = 
+{
+    2000: 100.0,
+    2001: 103.71,
+    2002: 106.19,
+    2003: 109.05,
+    2004: 111.41,
+    2005: 113.61,
+    2006: 116.61,
+    2007: 121.91,
+    2008: 134.47,
+    2009: 138.53,
+    2010: 138.04,
+    2011: 143.19,
+    2012: 147.64,
+    2013: 150.17,
+    2014: 150.71,
+    2015: 152.80,
+    2016: 152.94,
+    2017: 152.92,
+    2018: 154.19,
+    2019: 157.03,
+    2020: 160.77,
+    2021: 164.82,
+    2022: 185.75,
+    2023: 202.44,
+    2024: 204.30,
+    2025: 205.75,
+}
+
+const breadPositions = [
+    [0, 825],
+    [0, 765],
+    [0, 705],
+    [0, 645],
+    [0, 585], 
+    [0, 525], 
+    [0, 465], 
+    [0, 405], 
+    [0, 345], 
+    [0, 285],
+    [0, 225],
+    [0, 165],
+    [0, 105],
+    [0, 45],
+    [0, -15],
+];
+
+function cpiToBreads(cpi) {
+    return 15 * (100 / cpi);
+}
+
+function renderBreads(year) {
+    const cpi = breadCpiData[year];
+    const breadCount = Math.floor(cpiToBreads(cpi));
+    breadsGroup.innerHTML = '';
+
+    for (let i = 0; i < breadCount; i++) {
+        const [x, y] = breadPositions[i];
+        const bread = document.createElementNS("http://www.w3.org/2000/svg", "image");
+        bread.setAttributeNS(null, 'href', breadSrc);
+        bread.setAttributeNS(null, 'x', x + 13);
+        bread.setAttributeNS(null, 'y', y + 100);
+        bread.setAttributeNS(null, 'width', 380);
+        bread.setAttributeNS(null, 'height', 200);
+        breadsGroup.appendChild(bread);
+    }
+}
+
+const milkCpiData = 
+{
+    2000: 100.00,
+    2001: 104.01,
+    2002: 104.66,
+    2003: 104.51,
+    2004: 112.19,
+    2005: 113.55,
+    2006: 112.91,
+    2007: 121.26,
+    2008: 130.99,
+    2009: 122.65,
+    2010: 124.04,
+    2011: 132.46,
+    2012: 135.23,
+    2013: 135.43,
+    2014: 140.28,
+    2015: 138.48,
+    2016: 135.29,
+    2017: 135.38,
+    2018: 134.75,
+    2019: 136.14,
+    2020: 142.15,
+    2021: 144.08,
+    2022: 161.36,
+    2023: 167.80,
+    2024: 167.39,
+    2025: 168.94,
+}
+
+function cpiToMilkScale(cpi) {
+    return 100 / cpi;
+}
+
+function renderMilk(year) {
+    const cpi = milkCpiData[year];
+    const scaleY = cpiToMilkScale(cpi);
+    milkLevel.setAttribute('transform', `translate(0, ${(1 - scaleY) * 743}) scale(1, ${scaleY})`);
+}
+
+slider.addEventListener('input', () => {
+    const year = parseInt(slider.value);
+    renderEggs(year);
+    renderMeats(year);
+    renderBreads(year);
+    renderMilk(year);
+});
+
+const initialYear = parseInt(slider.value);
+renderEggs(initialYear);
+renderMeats(initialYear);
+renderBreads(initialYear);
+renderMilk(initialYear);
+</script>
