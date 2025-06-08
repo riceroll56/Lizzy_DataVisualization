@@ -75,7 +75,7 @@ def plot_year(year):
     ax.set_xlabel('Date (Month-Year)')
     ax.set_ylabel('CPI (Base Year is 2000 Starting from 100)')
     ax.set_xlim(pd.to_datetime(f'{year}-01-01'), pd.to_datetime(f'{year}-12-31'))
-    ax.set_ylim(100, 400)
+    ax.set_ylim(50, 400)
     ax.tick_params(axis='both', labelsize=10)
     ax.grid(True, linestyle='--', alpha=0.5)
     ax.legend()

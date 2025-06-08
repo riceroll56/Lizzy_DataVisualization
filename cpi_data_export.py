@@ -56,5 +56,5 @@ for name, series_id in categories.items():
     all_yearly_data.append(normalized_df)
 
 combined_df = pd.concat(all_yearly_data)
-combined_df.to_csv("cpi_yearly_data_by_category.csv", index=False)
-print("Yearly CPI data saved to cpi_yearly_data_by_category.csv")
+combined_df.to_csv("cpi.csv", index=False)
+print("Yearly CPI data saved to cpi.csv")
